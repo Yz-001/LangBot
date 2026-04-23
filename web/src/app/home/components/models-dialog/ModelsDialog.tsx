@@ -277,7 +277,9 @@ export default function ModelsDialog({
     modelType: ModelType,
   ): Promise<ScanModelsResult> {
     try {
-      const resp = await httpClient.scanProviderModels(providerUuid, modelType);
+      // Only scan for llm and embedding types, not rerank
+      const scanType = modelType === 'rerank' ? undefined : modelType;
+      const resp = await httpClient.scanProviderModels(providerUuid, scanType as 'llm' | 'embedding' | undefined);
       return {
         models: resp.models,
         debug: resp.debug,
